@@ -1,1 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Guide to the Laws of Tisha B'Av</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        /* --- Main Page Container --- */
+        #page {
+            width: 8.5in;
+            min-height: 11in;
+            background: white;
+            padding: 0.75in;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        /* --- Print-specific Styles --- */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            #page {
+                width: 100%;
+                height: 100%;
+                box-shadow: none;
+                margin: 0;
+                padding: 0.5in;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        /* --- Custom Styles for Headings and Icons --- */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e3a8a; /* Dark Blue */
+            border-bottom: 2px solid #93c5fd; /* Lighter Blue */
+            padding-bottom: 0.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .icon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            background-color: #f8fafc;
+        }
+        .icon-svg {
+            width: 3rem;
+            height: 3rem;
+            color: #dc2626; /* Red */
+        }
+        .icon-label {
+            font-weight: 500;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+        li {
+            padding-left: 1rem;
+            position: relative;
+        }
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3b82f6; /* Blue */
+            font-weight: bold;
+        }
+        /* --- Modal Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- This button will not be printed -->
+    <button onclick="window.print()" class="no-print fixed top-4 right-4 bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors z-10">
+        Print Guide
+    </button>
+
+    <!-- The printable page content -->
+    <div id="page">
+        <!-- Header -->
+        <header class="text-center mb-4">
+            <h1 class="text-4xl font-bold text-gray-800 tracking-tight">A Guide to the Laws of Tisha B'Av</h1>
+            <p class="text-lg text-gray-500 mt-1">A Day of Mourning for the Destruction of the Beis HaMikdash</p>
+        </header>
+
+        <main class="flex-grow">
+            <!-- Section: The Five Prohibitions -->
+            <section class="mb-4">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+                    The Five Prohibitions of the Fast
+                </h2>
+                <div class="grid grid-cols-5 gap-4">
+                    <!-- Icons remain the same -->
+                    <div class="icon-container"><svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M21.73 19.23l-1.44-1.44a1 1 0 0 0-1.05-.22l-1.6.46a1 1 0 0 1-1.18-.66l-.3-1.8a1 1 0 0 0-.95-.8h-2.3a1 1 0 0 0-.95.8l-.3 1.8a1 1 0 0 1-1.18.66l-1.6-.46a1 1 0 0 0-1.05.22l-1.44 1.44a1 1 0 0 0 .22 1.78l1.68.53a1 1 0 0 1 .76 1.18l-.3 1.8a1 1 0 0 0 .95.8h4.6a1 1 0 0 0 .95-.8l-.3-1.8a1 1 0 0 1 .76-1.18l1.68-.53a1 1 0 0 0 .22-1.78Z"></path><path d="M5 2v10c0 2.2 1.8 4 4 4h6"></path></svg><span class="icon-label">No Eating or Drinking</span></div>
+                    <div class="icon-container"><svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-2.5-3.5-4.5c0-1.1-.9-2-2-2"></path><path d="M8.8 3.15A2 2 0 0 0 7.2 2c-.5 0-.9.2-1.2.5"></path><path d="M19.25 13.25c0 .9-.2 1.8-.6 2.5"></path><path d="M2 16h.01"></path><path d="M22 12h-1"></path><path d="m3.5 8 .01.01"></path><path d="M12 2h.01"></path></svg><span class="icon-label">No Washing or Bathing</span></div>
+                    <div class="icon-container"><svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M10.11 6.11 9.17 5.17a2 2 0 0 0-2.83 0L5 6.5l4 4L10.5 9l.39-.39a2 2 0 0 0 0-2.82z"></path><path d="m14 10 3.5-3.5a2 2 0 0 0 0-2.83l-.94-.94a2 2 0 0 0-2.83 0L12.5 4"></path><path d="M17 11c.6-.6.6-1.5 0-2.1l-1.5-1.5c-.6-.6-1.5-.6-2.1 0"></path><path d="M20 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"></path><path d="M21 15.5c0-1.5-1.2-2.5-3-2.5-1.7 0-3 1-3 2.5"></path></svg><span class="icon-label">No Anointing (Oils/Lotions)</span></div>
+                    <div class="icon-container"><svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M20 16.5V7a2 2 0 0 0-2-2H8"></path><path d="M17 16.5h-1.5"></path><path d="M3 3L21 21"></path><path d="M4 16.5a2 2 0 0 0-2 2v.5a2 2 0 0 0 2 2h12.5"></path></svg><span class="icon-label">No Leather Shoes</span></div>
+                    <div class="icon-container"><svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"></line><path d="M14 14V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path><path d="M22 14H12"></path><path d="M6 8h4"></path><path d="M6 12h2"></path></svg><span class="icon-label">No Marital Relations</span></div>
+                </div>
+            </section>
+            
+            <!-- Gemini API Section -->
+            <section class="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg no-print">
+                <h2 class="section-title text-yellow-800 border-yellow-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 4.2-4.6.7 3.3 3.2-.8 4.6L12 13l4.1 2.2-.8-4.6 3.3-3.2-4.6-.7L12 3z"></path><path d="M5 21v-3.5c0-1.4 1.1-2.5 2.5-2.5 1.4 0 2.5 1.1 2.5 2.5V21"></path><path d="M14 21v-3.5c0-1.4 1.1-2.5 2.5-2.5 1.4 0 2.5 1.1 2.5 2.5V21"></path></svg>
+                    Deepen Your Connection ✨
+                </h2>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button id="generatePrayerBtn" class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors">✨ Generate Personal Prayer</button>
+                    <button id="explainLawsBtn" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg shadow-md hover:bg-green-700 transition-colors">✨ Explain the Laws Simply</button>
+                </div>
+            </section>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <!-- Left Column -->
+                <div>
+                    <section class="mb-4">
+                        <h2 class="section-title"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 1 0 10 10"></path><path d="M12 22V12"></path><path d="M22 12H12"></path></svg>Erev Tisha B'Av</h2>
+                        <ul class="space-y-1 text-gray-700">
+                            <li>From midday (*chatzos*), limit Torah study to permissible topics.</li>
+                            <li>Do not eat meat or drink wine (unless it's Shabbos).</li>
+                            <li>The final meal, **Seudas HaMafsekes**, is simple: bread and water, eaten alone while sitting on the floor or a low stool.</li>
+                            <li>The fast begins at sunset.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="section-title"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>During the Fast</h2>
+                        <ul class="space-y-1 text-gray-700">
+                            <li>**Sitting:** Sit on the floor or a low stool until midday.</li>
+                            <li>**Greetings:** Do not greet people.</li>
+                            <li>**Work:** Refrain from work and unnecessary activities.</li>
+                            <li>**Prayer:** *Tallit* & *Tefillin* are worn for *Mincha* (afternoon).</li>
+                            <li>**Exemptions:** The sick, frail, and pregnant/nursing mothers who feel unwell are exempt. Consult a Rabbi.</li>
+                        </ul>
+                    </section>
+                </div>
+                <!-- Right Column -->
+                <div>
+                    <section class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg h-full">
+                         <h2 class="section-title"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20v-4M18 20v-8"></path></svg>After the Fast Ends</h2>
+                        <p class="text-gray-800 mb-2">The fast ends at nightfall. However, some restrictions remain **until midday (*chatzos*) on the next day**.</p>
+                        <p class="text-sm text-gray-600 mb-3">Midday is approx. 1:00 PM. Check your local time.</p>
+                        <h3 class="font-semibold text-blue-800 mb-2">Restrictions Until Midday (10th of Av):</h3>
+                        <ul class="space-y-1 text-gray-700">
+                            <li>No meat or wine.</li>
+                            <li>No laundry or wearing freshly laundered clothing.</li>
+                            <li>No showering or bathing for pleasure.</li>
+                            <li>No shaving or haircuts.</li>
+                            <li>No music.</li>
+                        </ul>
+                        <p class="mt-3 text-sm text-blue-700">After midday, all activities are permitted.</p>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-gray-400 mt-auto pt-4 border-t">
+            This guide is a summary. For specific questions, please consult your Rabbi.
+            <br>
+            Fast begins at sunset on Tuesday, August 5th, 2025 and ends at nightfall on Wednesday, August 6th, 2025.
+        </footer>
+    </div>
+    
+    <!-- Modal for Gemini API Response -->
+    <div id="geminiModal" class="modal-overlay no-print">
+        <div class="modal-content">
+            <button id="modalCloseBtn" class="modal-close">&times;</button>
+            <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-4"></h3>
+            <div id="modalBody">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Modal Elements and Logic ---
+        const modal = document.getElementById('geminiModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const generatePrayerBtn = document.getElementById('generatePrayerBtn');
+        const explainLawsBtn = document.getElementById('explainLawsBtn');
+
+        const showModal = (title) => {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = '<div class="loader"></div>';
+            modal.classList.add('visible');
+        };
+
+        const hideModal = () => {
+            modal.classList.remove('visible');
+        };
+
+        modalCloseBtn.addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // --- Gemini API Call ---
+        const callGeminiAPI = async (prompt, retries = 3, delay = 1000) => {
+            const apiKey = ""; // API key is handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ role: "user", parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) {
+                        await new Promise(res => setTimeout(res, delay));
+                        return callGeminiAPI(prompt, retries - 1, delay * 2); // Exponential backoff
+                    }
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    return result.candidates[0].content.parts[0].text;
+                } else {
+                    throw new Error("Invalid response structure from API.");
+                }
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                return `<p class="text-red-600">Sorry, something went wrong. Please try again later.</p>`;
+            }
+        };
+
+        // --- Event Listeners for Buttons ---
+        generatePrayerBtn.addEventListener('click', async () => {
+            showModal('A Personal Prayer for Tisha B\'Av');
+            const prompt = "Write a short, personal prayer for Tisha B'Av. It should be heartfelt and reflect the themes of mourning for the destruction of the Temple, personal repentance, and a deep yearning for the final redemption and the rebuilding of Jerusalem. The tone should be somber yet hopeful. Format the response as a simple text paragraph.";
+            const responseText = await callGeminiAPI(prompt);
+            modalBody.innerHTML = `<p class="text-gray-700 leading-relaxed">${responseText.replace(/\n/g, '<br>')}</p>`;
+        });
+
+        explainLawsBtn.addEventListener('click', async () => {
+            showModal('Understanding the Laws of Tisha B\'Av');
+            const prompt = `Please provide a simple, clear, and concise explanation of the five main prohibitions of Tisha B'Av: no eating/drinking, no washing, no anointing, no leather shoes, and no marital relations. For each one, briefly explain its connection to the laws of mourning and why it helps us connect to the sadness of the day. Format the output using simple HTML with a <h4> heading for each prohibition and a <p> tag for its explanation.`;
+            const responseHtml = await callGeminiAPI(prompt);
+            modalBody.innerHTML = `<div class="text-gray-700 space-y-4">${responseHtml}</div>`;
+        });
+    </script>
+</body>
+</html>
 
